@@ -1,0 +1,9 @@
+-- 0001_initial_schema.down.sql
+DROP TABLE IF EXISTS submissions;
+DROP TABLE IF EXISTS answers;
+DROP TABLE IF EXISTS alerts;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS exams;
+DROP TABLE IF EXISTS users;
+DROP TABLE IF EXISTS schools;
+DROP TABLE IF EXISTS app_settings;

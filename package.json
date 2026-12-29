@@ -1,0 +1,14 @@
+{
+  "name": "cbt-proctor-suite",
+  "private": true,
+  "version": "2.1.0",
+  "workspaces": [
+    "cbt-proctor-aistudio-ui"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=cbt-proctor-aistudio-ui",
+    "build": "npm run build --workspace=cbt-proctor-aistudio-ui",
+    "preview": "npm run preview --workspace=cbt-proctor-aistudio-ui",
+    "lint": "npm run lint --workspace=cbt-proctor-aistudio-ui"
+  }
+}

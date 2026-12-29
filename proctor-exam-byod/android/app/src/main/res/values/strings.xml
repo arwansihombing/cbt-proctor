@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ujian Aman BYOD</string>
+    <string name="confession_phrase">Maaf saya tadi melakukan kecurangan, jika saya melakukan kecurangan lagi maka saya siap untuk dianulir.</string>
+    <string name="lang_toggle">EN / ID</string>
+    <string name="login_title">Ujian Online &amp; Proktor BYOD</string>
+    <string name="login_subtitle">Ringan RAM 2GB • Multi-Tenant • v2.1.0</string>
+    <string name="mode_api_key">API Key / Login NISN (Native Engine)</string>
+    <string name="mode_link">Link Mode (Embedded Locked WebView)</string>
+    <string name="label_server_url">URL Server Proktor Sekolah</string>
+    <string name="label_student_id">NISN / NIP / ID Siswa</string>
+    <string name="label_password">Password Akun (opsional jika pakai API Key)</string>
+    <string name="label_exam_id">Kode Ujian (opsional / dari deep link)</string>
+    <string name="btn_start_preflight">Lanjut ke Pre-Flight Check</string>
+    <string name="technical_terms_title">Istilah Teknis (EN / ID)</string>
+    <string name="btn_prev">Sebelumnya</string>
+    <string name="btn_next">Lanjut →</string>
+    <string name="btn_submit">Selesai &amp; Kirim Jawaban</string>
+    <string name="lockdown_title">LAYAR UJIAN TERKUNCI</string>
+    <string name="lockdown_permanent">KUNCI PERMANEN</string>
+</resources>

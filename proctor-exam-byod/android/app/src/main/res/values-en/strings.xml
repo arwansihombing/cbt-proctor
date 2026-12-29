@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Secure Exam BYOD</string>
+    <string name="confession_phrase">I apologize for cheating earlier, if I cheat again I am ready to be disqualified.</string>
+    <string name="lang_toggle">ID / EN</string>
+    <string name="login_title">Online Exam &amp; BYOD Proctor</string>
+    <string name="login_subtitle">2GB RAM Friendly • Multi-Tenant • v2.1.0</string>
+    <string name="mode_api_key">API Key / NISN Login (Native Engine)</string>
+    <string name="mode_link">Link Mode (Embedded Locked WebView)</string>
+    <string name="label_server_url">School Proctor Server URL</string>
+    <string name="label_student_id">NISN / NIP / Student ID</string>
+    <string name="label_password">Account Password (optional with API Key)</string>
+    <string name="label_exam_id">Exam Code (optional / from deep link)</string>
+    <string name="btn_start_preflight">Continue to Pre-Flight Check</string>
+    <string name="technical_terms_title">Technical Terms (EN / ID)</string>
+    <string name="btn_prev">Previous</string>
+    <string name="btn_next">Next →</string>
+    <string name="btn_submit">Finish &amp; Submit</string>
+    <string name="lockdown_title">EXAM SCREEN LOCKED</string>
+    <string name="lockdown_permanent">PERMANENT LOCK</string>
+</resources>

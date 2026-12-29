@@ -1,0 +1,146 @@
+openapi: 3.1.0
+info:
+  title: CBT Proctor Suite API
+  version: 2.1.0
+servers:
+  - url: https://sman1.cbt.dinas.id
+paths:
+  /api/v1/health:
+    get:
+      summary: Health check
+      responses: { '200': { description: OK } }
+  /api/v1/auth/login:
+    post:
+      summary: Login (NISN/NIP + password) returning JWT, session, and face_metric_b64 (D3)
+      responses: { '200': { description: Authenticated } }
+  /api/v1/admin/api-keys:
+    get:
+      summary: List API key prefixes and metadata
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create API key (plaintext returned once)
+      responses: { '200': { description: Created } }
+  /api/v1/admin/api-keys/{id}/rotate:
+    post:
+      summary: Rotate API key
+      responses: { '200': { description: Rotated } }
+  /api/v1/admin/api-keys/{id}/revoke:
+    post:
+      summary: Revoke API key
+      responses: { '200': { description: Revoked } }
+  /api/v1/exam/session/start:
+    post:
+      summary: Start exam session returning HKDF session_dek_b64 (D2)
+      responses: { '200': { description: Session started } }
+  /api/v1/exam/chunk:
+    get:
+      summary: Fetch AES-256-GCM AAD encrypted 5-question chunk
+      responses: { '200': { description: OK }, '400': { description: AAD_MISMATCH } }
+  /api/v1/admin/exams/{id}/rotate-dek:
+    post:
+      summary: Rotate per-exam DEK and invalidate active sessions
+      responses: { '200': { description: Rotated } }
+  /api/v1/exam/session/{session_id}/face:
+    get:
+      summary: Fetch user face metric over TLS (JWT + session binding)
+      responses: { '200': { description: OK } }
+  /api/v1/admin/proctor/unlock/{session_id}:
+    post:
+      summary: Unlock PERMANENT_LOCK session preserving violation_count
+      responses: { '200': { description: Unlocked }, '403': { description: Forbidden } }
+  /api/v1/lms/schedules:
+    get:
+      summary: Pull published schedules for tenant (+ targeted DINAS exams)
+      responses: { '200': { description: OK } }
+  /api/v1/lms/deep-link/validate:
+    post:
+      summary: Validate HMAC signed deep link token
+      responses: { '200': { description: Valid }, '403': { description: Rejected } }
+  /api/v1/admin/schools/{id}/push-schedules-to-lms:
+    post:
+      summary: Deferred to v2.2.0 (returns 501)
+      responses: { '501': { description: Not Implemented } }
+  /api/v1/admin/schools/{id}/lms/sync:
+    post:
+      summary: Idempotent LMS master data import (supports dry_run=true)
+      responses: { '200': { description: Synced or dry run } }
+  /api/v1/users/import:
+    post:
+      summary: Multipart CSV/XLSX user import
+      responses: { '200': { description: Import summary } }
+  /api/v1/users/import/template.xlsx:
+    get:
+      summary: Download user import XLSX template
+      responses: { '200': { description: XLSX } }
+  /api/v1/users/export-passwords.xlsx:
+    get:
+      summary: One-time initial password export (argon2id hashed on server)
+      responses: { '200': { description: XLSX }, '409': { description: Already exported } }
+  /api/v1/dinas/exams:
+    get:
+      summary: List cross-school DINAS exams
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create cross-school DINAS exam (SUPER_ADMIN only)
+      responses: { '200': { description: Created }, '403': { description: Forbidden } }
+  /api/v1/dinas/analytics:
+    get:
+      summary: Aggregate + per-school analytics via BYPASSRLS admin pool
+      responses: { '200': { description: OK } }
+  /api/v1/teacher/question-banks:
+    get:
+      summary: List teacher question banks
+      responses: { '200': { description: OK } }
+    post:
+      summary: Create teacher question bank
+      responses: { '200': { description: Created } }
+  /api/v1/teacher/ai-keys:
+    get:
+      summary: List BYOK AI key prefixes
+      responses: { '200': { description: OK } }
+    post:
+      summary: Add encrypted BYOK AI key (8 providers)
+      responses: { '200': { description: Created } }
+  /api/v1/admin/sync/status:
+    get:
+      summary: Sync state machine status & logs
+      responses: { '200': { description: OK } }
+  /api/v1/admin/sync/settings:
+    patch:
+      summary: Update per-entity sync toggles
+      responses: { '200': { description: Updated } }
+  /api/v1/admin/domain:
+    get:
+      summary: Current tenant domains and TLS status
+      responses: { '200': { description: OK } }
+  /api/v1/admin/domain/custom:
+    post:
+      summary: Activate custom domain immediately (no TXT verification)
+      responses: { '200': { description: Active } }
+    delete:
+      summary: Remove custom domain
+      responses: { '200': { description: Removed } }
+  /api/v1/domain/allow:
+    get:
+      summary: Caddy on-demand TLS ask endpoint
+      responses: { '200': { description: Allowed }, '404': { description: Denied } }
+  /.well-known/assetlinks.json:
+    get:
+      summary: Android App Links verification (com.proctor.exam)
+      responses: { '200': { description: JSON } }
+  /api/v1/admin/backup/run:
+    post:
+      summary: Trigger backup + 30-day retention prune
+      responses: { '200': { description: Completed } }
+  /api/v1/admin/backup/restore/{backup_id}:
+    post:
+      summary: Restore backup (audit logged)
+      responses: { '200': { description: Restored } }
+  /api/v1/admin/backup/list:
+    get:
+      summary: List tenant backups
+      responses: { '200': { description: OK } }
+  /api/v1/i18n/{lang}:
+    get:
+      summary: UI translation dictionary (id/en)
+      responses: { '200': { description: OK } }

@@ -1,0 +1,8 @@
+{
+  "name": "CBT Proktor Virtual — AI Studio Frontend",
+  "description": "Frontend RWD Google AI Studio Build untuk Multi-Tenant CBT & Proktor Virtual BYOD dengan input Data User + Face Image (Upload & Webcam), terhubung ke Full-Stack Rust Server (Cloud Run).",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}
